@@ -19,17 +19,13 @@ The resulting reweighting is fully compatible with standard policy optimization 
 requires **no value network and no extra rollouts**.
 
 <div align="center">
-  <img src="docs/agentopsd/method.png" alt="method" style="width:100%;">
+  <img src="docs/agentopsd/agentreopsd-workflow.png" alt="AgentReOPSD workflow. A sampled rollout supplies tokens and an episode reward. The student and self-teacher score the same actions, their token log-probability gaps update the success belief, and a turn multiplier reweights GRPO credit." style="width:100%;">
 </div>
 
 ## 📖 Results
 
 For the method implemented in AgentReOPSD, the upstream paper reports improvements over GRPO and
 strong self-distillation baselines on **ALFWorld**, **WebShop**, and **Search-QA** with Qwen2.5 (3B / 7B).
-
-<div align="center">
-  <img src="docs/agentopsd/dynamics.png" alt="training dynamics" style="width:100%;">
-</div>
 
 ## 🛠️ Installation
 
