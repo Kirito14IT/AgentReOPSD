@@ -1,21 +1,4 @@
-<h1 align="center">
-AgentOPSD: Recursive Self-Distillation for Agentic Reinforcement Learning
-</h1>
-<div align='center' style="font-size:18px;">
-<p>
-    <a href="https://arxiv.org/abs/2608.05987">
-      <img src="https://img.shields.io/badge/Paper-arXiv%3A2608.05987-blue" alt="Paper"/>
-    </a>
-    <a href="https://huggingface.co/papers/2608.05987">
-      <img src="https://img.shields.io/badge/Daily%20Paper-huggingface-yellow" alt="HF Paper"/>
-    </a>
-    <a href="https://github.com/ZethWang/AgentOPSD">
-      <img src="https://img.shields.io/badge/Code-GitHub-black" alt="Code"/>
-    </a>
-  </p>
-</div>
-
-> This independent development repository imports [ZethWang/AgentOPSD](https://github.com/ZethWang/AgentOPSD/tree/0c478b2d7cdc201d9b1f076ec5b3dec7e88a161b). This note was added during the import. The upstream [Apache-2.0 license](./LICENSE) and [notices](./Notice.txt) are included.
+# AgentReOPSD
 
 ## 🔥 Overview
 
@@ -150,7 +133,7 @@ See `scripts/model_merger.py` for FSDP/Megatron merge examples using paths under
 
 ## ⭐️ Citation
 
-If you find this project useful, please consider citing us:
+If you use the AgentOPSD method, please cite the upstream paper:
 
 ```bibtex
 @article{wang2026agentopsd,
@@ -168,3 +151,10 @@ AgentOPSD is built on top of [SDAR](https://github.com/ZJU-REAL/SDAR),
 and uses the [ALFWorld](https://github.com/alfworld/alfworld), WebShop, and
 [Search-R1](https://github.com/PeterGriffinJin/Search-R1) environments. We thank the authors of
 those projects.
+
+## Sources and License
+
+- AgentReOPSD is based on [ZethWang/AgentOPSD](https://github.com/ZethWang/AgentOPSD/tree/0c478b2d7cdc201d9b1f076ec5b3dec7e88a161b) at commit `0c478b2d7cdc201d9b1f076ec5b3dec7e88a161b`.
+- The original AgentOPSD paper is available on [arXiv](https://arxiv.org/abs/2608.05987).
+
+The project code is licensed under [Apache-2.0](./LICENSE). Bundled third-party components retain their own licenses. See [Notice.txt](./Notice.txt) for upstream notices.
