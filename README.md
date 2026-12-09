@@ -2,12 +2,12 @@
 
 ## 🔥 Overview
 
-**AgentOPSD** is a **critic-free, recursive turn-level credit assignment** method for agentic
+**AgentReOPSD** implements a **critic-free, recursive turn-level credit assignment** method for agentic
 reinforcement learning. In long-horizon multi-turn tasks, standard RL with verifiable rewards
 only constructs a trajectory-level advantage and struggles to credit the few *pivotal* decisions
 that actually drive the outcome.
 
-AgentOPSD turns sparse outcome supervision into dense, turn-level credit:
+AgentReOPSD turns sparse outcome supervision into dense, turn-level credit:
 
 1. It computes a **token-level teacher–student log-probability gap** using privileged
    self-distillation (the same self-oracle signal used by SDAR/RLSD).
@@ -24,8 +24,8 @@ requires **no value network and no extra rollouts**.
 
 ## 📖 Results
 
-AgentOPSD improves over GRPO and strong self-distillation baselines on **ALFWorld**, **WebShop**,
-and **Search-QA** with Qwen2.5 (3B / 7B).
+For the method implemented in AgentReOPSD, the upstream paper reports improvements over GRPO and
+strong self-distillation baselines on **ALFWorld**, **WebShop**, and **Search-QA** with Qwen2.5 (3B / 7B).
 
 <div align="center">
   <img src="docs/agentopsd/dynamics.png" alt="training dynamics" style="width:100%;">
@@ -36,8 +36,8 @@ and **Search-QA** with Qwen2.5 (3B / 7B).
 ### Python environment
 
 ```bash
-conda create -n agentopsd python==3.12 -y
-conda activate agentopsd
+conda create -n agentreopsd python==3.12 -y
+conda activate agentreopsd
 
 pip3 install vllm==0.11.0
 pip3 install flash-attn==2.7.4.post1 --no-build-isolation --no-cache-dir
@@ -113,7 +113,7 @@ bash examples/search/retriever/retrieval_launch.sh > retrieval_server.log
 ## 🚀 Training
 
 All scripts live under `examples/` and assume the repo root as the working directory.
-AgentOPSD scripts are in `examples/agentopsd_trainer/`:
+AgentReOPSD scripts are in `examples/agentopsd_trainer/`:
 
 ```bash
 bash examples/agentopsd_trainer/run_alfworld_3b.sh
@@ -131,22 +131,9 @@ method) are also provided under `examples/` for reproduction.
 ### Merge checkpoints
 See `scripts/model_merger.py` for FSDP/Megatron merge examples using paths under `./checkpoints/...`.
 
-## ⭐️ Citation
-
-If you use the AgentOPSD method, please cite the upstream paper:
-
-```bibtex
-@article{wang2026agentopsd,
-  title={AgentOPSD: Recursive Self-Distillation for Agentic Reinforcement Learning},
-  author={Wang, Zi-Han and Lu, Zhengxi and Yao, Zhiyuan and Wu, Jinyang and Wu, Jie and Cai, Zhengzhou and Sun, Yueqing and Ye, Ziang and Hao, Linji and Gu, Qi and others},
-  journal={arXiv preprint arXiv:2608.05987},
-  year={2026}
-}
-```
-
 ## 🤝 Acknowledgement
 
-AgentOPSD is built on top of [SDAR](https://github.com/ZJU-REAL/SDAR),
+AgentReOPSD is built on top of [SDAR](https://github.com/ZJU-REAL/SDAR),
 [verl-agent](https://github.com/langfengQ/verl-agent), and [veRL](https://github.com/volcengine/verl),
 and uses the [ALFWorld](https://github.com/alfworld/alfworld), WebShop, and
 [Search-R1](https://github.com/PeterGriffinJin/Search-R1) environments. We thank the authors of
@@ -154,7 +141,7 @@ those projects.
 
 ## Sources and License
 
-- AgentReOPSD is based on [ZethWang/AgentOPSD](https://github.com/ZethWang/AgentOPSD/tree/0c478b2d7cdc201d9b1f076ec5b3dec7e88a161b) at commit `0c478b2d7cdc201d9b1f076ec5b3dec7e88a161b`.
-- The original AgentOPSD paper is available on [arXiv](https://arxiv.org/abs/2608.05987).
+- AgentReOPSD is based on [the upstream repository by ZethWang](https://github.com/ZethWang/agentopsd/tree/0c478b2d7cdc201d9b1f076ec5b3dec7e88a161b) at commit `0c478b2d7cdc201d9b1f076ec5b3dec7e88a161b`.
+- The upstream paper is available on [arXiv](https://arxiv.org/abs/2608.05987).
 
 The project code is licensed under [Apache-2.0](./LICENSE). Bundled third-party components retain their own licenses. See [Notice.txt](./Notice.txt) for upstream notices.
